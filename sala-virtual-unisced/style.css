@@ -1,0 +1,234 @@
+/* ================================================================
+   1. VARIÁVEIS DE COR E NORMALIZAÇÃO
+   ================================================================ */
+:root {
+  --red: #c40000;
+  --dark-red: #970000;
+  --panel-dark: #351818;
+  --button-dark: #393a3d;
+  --white: #ffffff;
+  --muted: #657080;
+}
+
+/* Faz border e padding integrarem o tamanho declarado dos elementos. */
+* { box-sizing: border-box; }
+
+/* Remove a margem nativa do navegador e define a tipografia principal. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #171717;
+  background: var(--white);
+}
+
+/* Oculta visualmente labels que continuam legíveis por leitores de ecrã. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Torna o foco do teclado facilmente visível. */
+:focus-visible {
+  outline: 3px solid #ffd400;
+  outline-offset: 3px;
+}
+
+/* ================================================================
+   2. DIVISÃO PRINCIPAL DA PÁGINA DE ENTRADA
+   ================================================================ */
+.login-layout {
+  min-height: calc(100vh - 32px);
+  display: grid;
+  grid-template-columns: 58.3% 41.7%;
+}
+
+/* Coluna branca que contém as opções de acesso. */
+.auth-column {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 70px 30px;
+  background: var(--white);
+}
+
+/* Posiciona o seletor de idioma no canto superior esquerdo. */
+.language {
+  position: absolute;
+  top: 24px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Remove o aspeto padrão pesado do seletor. */
+.language select {
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Limita a largura para manter leitura confortável. */
+.auth-content { width: min(420px, 100%); }
+
+/* ================================================================
+   3. MARCA VISUAL
+   ================================================================ */
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 64px;
+}
+
+/* Cria a base do símbolo através de texto e uma linha CSS. */
+.brand-symbol {
+  position: relative;
+  color: var(--red);
+  font-size: 1.6rem;
+  letter-spacing: 5px;
+}
+
+/* Linha vertical localizada entre os pontos. */
+.brand-symbol i {
+  display: inline-block;
+  width: 4px;
+  height: 46px;
+  vertical-align: middle;
+  background: var(--red);
+}
+
+/* Organiza nome e subtítulo em duas linhas. */
+.brand > span:last-child { display: grid; }
+.brand b { color: #666; font-size: 2rem; }
+.brand em { color: var(--red); font-style: normal; }
+.brand small { color: #777; font-size: 0.58rem; }
+
+/* ================================================================
+   4. OPÇÕES DE ACESSO
+   ================================================================ */
+.auth-content h1 { font-size: 1rem; }
+
+/* Coloca os quatro acessos numa coluna com espaçamento uniforme. */
+.providers { display: grid; gap: 9px; }
+
+/* Estilo comum das opções, independentemente do fornecedor. */
+.provider {
+  min-height: 45px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: 700;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+/* Dá resposta visual ao passar o ponteiro. */
+.provider:hover { filter: brightness(0.88); transform: translateY(-1px); }
+
+/* Desenha o círculo do ícone de cada método. */
+.provider i {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  margin-left: 8px;
+  background: var(--white);
+  border-radius: 50%;
+  font-style: normal;
+}
+
+/* Cores individuais das opções de acesso. */
+.unisced { background: var(--button-dark); }
+.unisced i { color: #4285f4; }
+.phone { background: #08795a; }
+.linkedin { background: #0a66c2; }
+.linkedin i { color: #0a66c2; border-radius: 3px; }
+.facebook { background: #1877f2; }
+.facebook i { color: #1877f2; }
+
+/* Mensagens inferiores do bloco de autenticação. */
+.cookie-message,
+.note {
+  display: block;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+.note { color: #8a5b5b; }
+
+/* ================================================================
+   5. COLUNA VERMELHA E CARTÃO INFORMATIVO
+   ================================================================ */
+.info-column {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 42px 45px;
+  background: var(--red);
+}
+
+/* Círculos decorativos do fundo vermelho. */
+.circle { position: absolute; border-radius: 50%; background: var(--dark-red); }
+.c1 { width: 145px; height: 145px; top: 15%; right: 21%; }
+.c2 { width: 155px; height: 155px; top: 5%; right: -75px; }
+.c3 { width: 135px; height: 135px; top: 38%; right: -65px; }
+
+/* Cartão com instruções sobre a primeira visita. */
+.info-card {
+  z-index: 2;
+  width: 100%;
+  padding: 42px 48px;
+  color: var(--white);
+  background: rgba(53, 24, 24, 0.92);
+  border-radius: 7px;
+}
+.info-card h2 { font-size: 1.35rem; }
+.info-card p { font-size: 0.82rem; }
+
+/* Mantém o iframe do YouTube na proporção de vídeo 16:9. */
+.video { aspect-ratio: 16 / 9; margin-top: 20px; }
+.video iframe { width: 100%; height: 100%; border: 0; }
+
+/* Rodapé horizontal sob as duas colunas. */
+footer {
+  padding: 8px;
+  color: #697382;
+  background: #eeeeee;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* ================================================================
+   6. RESPONSIVIDADE
+   ================================================================ */
+@media (max-width: 950px) {
+  /* Empilha as duas colunas em tablets. */
+  .login-layout { grid-template-columns: 1fr; }
+  .auth-column { min-height: 700px; }
+  .info-column { min-height: 700px; }
+}
+
+@media (max-width: 560px) {
+  /* Reduz espaços no telemóvel. */
+  .auth-column { padding: 90px 20px 45px; }
+  .info-column { padding: 30px 18px; }
+  .info-card { padding: 28px 22px; }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <!-- Define a codificação para suportar acentos e caracteres especiais. -->
+  <meta charset="utf-8">
+
+  <!-- Faz a interface adaptar-se à largura de computadores, tablets e telemóveis. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Descrição do protótipo para navegadores e ferramentas de acessibilidade. -->
+  <meta name="description" content="Protótipo académico da página de entrada da Sala Virtual UnISCED">
+
+  <!-- Evita que o protótipo seja confundido com o portal oficial nos motores de busca. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Título apresentado na aba do navegador. -->
+  <title>Entrar no site | Sala Virtual</title>
+
+  <!-- Liga esta página à folha de estilos exclusiva do ecrã de entrada. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Estrutura principal do login.
+    O CSS divide esta área em uma coluna branca e uma coluna vermelha.
+  -->
+  <main class="login-layout">
+
+    <!-- ===========================================================
+         COLUNA ESQUERDA: idioma, marca e opções de acesso
+         =========================================================== -->
+    <section class="auth-column" aria-labelledby="login-title">
+
+      <!-- Seletor visual do idioma da interface. -->
+      <div class="language">
+        <span aria-hidden="true">▣</span>
+        <label class="sr-only" for="language-select">Selecionar idioma</label>
+        <select id="language-select" aria-label="Selecionar idioma">
+          <option value="pt">Português - Portugal (pt)</option>
+          <option value="en">English (en)</option>
+        </select>
+      </div>
+
+      <!-- Centraliza e limita a largura do conteúdo de autenticação. -->
+      <div class="auth-content">
+
+        <!-- Marca gráfica construída apenas com HTML e CSS. -->
+        <div class="brand" aria-label="UnISCED Universidade Aberta ISCED">
+          <!-- Pontos e linha central estilizados no CSS. -->
+          <span class="brand-symbol" aria-hidden="true">••<i></i>••</span>
+
+          <!-- Nome textual da instituição. -->
+          <span>
+            <b><em>Un</em>ISCED</b>
+            <small>UNIVERSIDADE ABERTA ISCED</small>
+          </span>
+        </div>
+
+        <!-- Título da área de escolha do método de acesso. -->
+        <h1 id="login-title">Autenticar-se usando a sua conta:</h1>
+
+        <!--
+          Cada opção é uma ligação local para dashboard.html.
+          O parâmetro provider identifica a opção escolhida sem recolher credenciais.
+        -->
+        <nav class="providers" aria-label="Opções demonstrativas de acesso">
+          <!-- Caminho demonstrativo pelo e-mail institucional. -->
+          <a href="dashboard.html?provider=email" class="provider unisced">
+            <i aria-hidden="true">G</i>
+            <span>Email UnISCED</span>
+          </a>
+
+          <!-- Caminho demonstrativo pelo número de telefone. -->
+          <a href="dashboard.html?provider=telefone" class="provider phone">
+            <i aria-hidden="true">☎</i>
+            <span>Número de telefone</span>
+          </a>
+
+          <!-- Caminho demonstrativo pelo LinkedIn. -->
+          <a href="dashboard.html?provider=linkedin" class="provider linkedin">
+            <i aria-hidden="true">in</i>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- Caminho demonstrativo pelo Facebook. -->
+          <a href="dashboard.html?provider=facebook" class="provider facebook">
+            <i aria-hidden="true">f</i>
+            <span>Facebook</span>
+          </a>
+        </nav>
+
+        <!-- Aviso semelhante ao apresentado no portal de referência. -->
+        <p class="cookie-message">Tem de ativar o suporte para cookies no seu navegador.</p>
+
+        <!-- Nota de segurança para diferenciar o protótipo do portal oficial. -->
+        <small class="note">Protótipo académico não oficial. Nenhuma credencial é solicitada, enviada ou guardada.</small>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         COLUNA DIREITA: orientação para a primeira visita e vídeo
+         =========================================================== -->
+    <section class="info-column" aria-labelledby="first-visit-title">
+      <!-- Círculos exclusivamente decorativos. -->
+      <span class="circle c1" aria-hidden="true"></span>
+      <span class="circle c2" aria-hidden="true"></span>
+      <span class="circle c3" aria-hidden="true"></span>
+
+      <!-- Cartão escuro com instruções e vídeo incorporado. -->
+      <article class="info-card">
+        <h2 id="first-visit-title">É a sua primeira visita aqui?</h2>
+        <p>Olá! É estudante ou tutor da UnISCED?</p>
+        <p>Para ter acesso aos cursos, clique numa opção de acesso. O protótipo encaminha para um painel demonstrativo local.</p>
+
+        <!-- Contentor que mantém o vídeo na proporção 16:9. -->
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/2rpV-YhYkFc"
+            title="Vídeo de orientação da Sala Virtual"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Rodapé simples com informação de privacidade. -->
+  <footer>Resumo da retenção de dados</footer>
+</body>
+</html>

@@ -1,0 +1,207 @@
+/* ================================================================
+   1. VARIÁVEIS, NORMALIZAÇÃO E ACESSIBILIDADE
+   ================================================================ */
+:root {
+  --red: #c90000;
+  --dark-red: #920000;
+  --dark: #1b1818;
+  --white: #ffffff;
+  --muted: #666666;
+  --yellow: #ffe700;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, sans-serif; color: #171717; background: #ffffff; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+
+/* Mantém labels acessíveis mesmo quando não aparecem visualmente. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Realça o elemento selecionado por teclado. */
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* ================================================================
+   2. BARRA SUPERIOR E MENU
+   ================================================================ */
+.topbar {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  color: var(--white);
+  background: var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Marca compacta apresentada no início da barra. */
+.logo { width: 130px; display: flex; gap: 8px; color: var(--white); text-decoration: none; }
+.logo span:last-child { display: grid; }
+.logo small { font-size: 0.5rem; }
+
+/* Navegação horizontal em computadores. */
+.main-menu { height: 100%; display: flex; }
+.main-menu a {
+  display: flex;
+  align-items: center;
+  padding: 0 19px;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.72rem;
+}
+.main-menu a:hover { background: #a90000; }
+
+/* Ferramentas posicionadas no extremo direito. */
+.tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 30px; height: 30px; display: grid; place-items: center; background: #9049d0; border-radius: 50%; }
+
+/* Botão do menu oculto na versão de computador. */
+.menu-button { display: none; color: var(--white); background: none; border: 0; font-size: 1.4rem; }
+
+/* ================================================================
+   3. HERO: TEXTO, DIAGONAIS, FOTO E BOTÃO DE VÍDEO
+   ================================================================ */
+.hero {
+  height: 550px;
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  background: linear-gradient(90deg, #181616 0 49%, var(--red) 49%);
+}
+
+/* Texto promocional do lado esquerdo. */
+.copy {
+  position: relative;
+  z-index: 4;
+  width: 48%;
+  padding: 82px 0 30px max(30px, calc((100vw - 1100px) / 2));
+}
+.copy h1 { font-size: 2.25rem; line-height: 1.15; }
+.copy h2 { font-size: 1rem; }
+.copy p, .copy li { font-size: 0.9rem; }
+.copy ul { list-style: none; padding: 0; }
+
+/* Botão de inscrição externo. */
+.cta { display: inline-block; padding: 13px 28px; color: var(--white); background: var(--red); text-decoration: none; }
+
+/* Formas diagonais sobrepostas entre as duas áreas. */
+.angle { position: absolute; z-index: 2; top: -100px; width: 170px; height: 760px; transform: rotate(31deg); background: var(--red); }
+.a1 { left: 49%; }
+.a2 { left: 55%; width: 95px; background: var(--dark-red); }
+
+/* Área fotográfica da direita. A imagem é carregada da internet. */
+.photo {
+  position: absolute;
+  inset: 0 0 0 55%;
+  background:
+    linear-gradient(rgba(117, 0, 0, 0.4), rgba(117, 0, 0, 0.4)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=88") center / cover;
+}
+
+/* Botão circular que abre o modal do vídeo. */
+.play-button {
+  position: absolute;
+  left: 55%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Arco amarelo decorativo no canto superior. */
+.arc {
+  position: absolute;
+  right: -70px;
+  top: -80px;
+  width: 190px;
+  height: 190px;
+  border: 12px solid var(--yellow);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+}
+
+/* ================================================================
+   4. BLOCO DE PESQUISA
+   ================================================================ */
+.search-area { padding: 50px 24px 80px; }
+.search-card {
+  width: min(1120px, 100%);
+  margin: auto;
+  padding: 48px;
+  color: var(--white);
+  text-align: center;
+  background: linear-gradient(120deg, #4b4545 0 12%, #2c2222 12% 88%, #4b4545 88%);
+  border-radius: 7px;
+}
+.search-card h2 { font-size: 1.9rem; }
+.search-card p { font-size: 0.85rem; }
+.search-card form { display: flex; width: min(500px, 100%); margin: 28px auto 0; }
+.search-card input { flex: 1; padding: 14px; border: 1px solid var(--red); }
+.search-card button { width: 50px; color: var(--white); background: var(--red); border: 0; cursor: pointer; }
+#feedback { min-height: 18px; color: #ffd7d7; }
+
+/* ================================================================
+   5. CARTÕES DE DISCIPLINAS
+   ================================================================ */
+.courses { padding: 0 max(24px, calc((100% - 1120px) / 2)) 80px; }
+.heading { display: flex; justify-content: space-between; align-items: end; }
+.heading small { color: var(--red); font-weight: bold; }
+.heading h2 { margin: 5px 0 20px; }
+.heading select { padding: 10px; }
+.course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { padding: 22px; border: 1px solid #eeeeee; border-top: 4px solid var(--red); border-radius: 7px; }
+.card p { color: var(--muted); }
+.progress { height: 7px; overflow: hidden; background: #eeeeee; }
+.progress span { display: block; height: 100%; background: var(--red); }
+
+/* ================================================================
+   6. RODAPÉ E MODAL
+   ================================================================ */
+footer { display: flex; justify-content: space-between; padding: 25px max(24px, calc((100% - 1120px) / 2)); color: #dddddd; background: #211b1b; font-size: 0.8rem; }
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(17, 17, 17, 0.73); }
+.modal.hidden { display: none; }
+.modal-content { position: relative; width: min(850px, 100%); padding: 25px; color: var(--white); background: #241d1d; }
+.modal iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.close-modal { position: absolute; right: 12px; top: 8px; color: var(--white); background: none; border: 0; font-size: 2rem; cursor: pointer; }
+
+/* ================================================================
+   7. RESPONSIVIDADE
+   ================================================================ */
+@media (max-width: 1000px) {
+  /* Transforma a navegação horizontal em menu recolhível. */
+  .main-menu { display: none; position: absolute; top: 58px; left: 0; right: 0; height: auto; flex-direction: column; background: var(--red); }
+  .main-menu.open { display: flex; }
+  .main-menu a { padding: 14px 24px; }
+  .menu-button { display: block; margin-left: auto; }
+  .tools { margin-left: 10px; }
+  .course-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+  /* Organiza a imagem por baixo do texto no telemóvel. */
+  .hero { height: auto; min-height: 720px; }
+  .copy { width: 100%; padding: 50px 24px 330px; }
+  .photo { inset: auto 0 0; height: 330px; }
+  .angle { display: none; }
+  .course-grid { grid-template-columns: 1fr; }
+  .heading, footer { flex-direction: column; align-items: stretch; gap: 8px; }
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <!-- Codificação e adaptação da página aos diferentes tamanhos de ecrã. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Descrição do painel demonstrativo. -->
+  <meta name="description" content="Painel académico demonstrativo da Sala Virtual UnISCED">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Título visível na aba do navegador. -->
+  <title>Página principal | Sala Virtual</title>
+
+  <!-- Folha de estilos específica do painel. -->
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- =============================================================
+       CABEÇALHO E NAVEGAÇÃO
+       ============================================================= -->
+  <header class="topbar">
+    <!-- Marca que conduz ao início da página principal. -->
+    <a class="logo" href="#inicio" aria-label="Ir à página principal">
+      <span aria-hidden="true">•••</span>
+      <span>
+        <b>UnISCED</b>
+        <small>SALA VIRTUAL</small>
+      </span>
+    </a>
+
+    <!-- Botão exibido apenas em tablets e telemóveis. -->
+    <button id="menuBtn" class="menu-button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+
+    <!-- Menu de navegação principal. -->
+    <nav id="menu" class="main-menu" aria-label="Navegação principal">
+      <a href="#inicio">Página principal</a>
+      <a href="#disciplinas">Painel do utilizador</a>
+      <a href="#disciplinas">Minhas disciplinas</a>
+      <a href="#secretaria">Secretaria Online</a>
+      <a href="#cursos">Cursos⌄</a>
+      <a href="#links">Links Úteis⌄</a>
+    </nav>
+
+    <!-- Ícones visuais de notificações, mensagens e utilizador. -->
+    <div class="tools" aria-label="Ferramentas do utilizador">
+      <span aria-label="Notificações">🔔</span>
+      <span aria-label="Mensagens">▰</span>
+      <span class="avatar" aria-label="Utilizador G">G</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===========================================================
+         DESTAQUE PRINCIPAL
+         Texto institucional, formas diagonais, fotografia e vídeo.
+         =========================================================== -->
+    <section id="inicio" class="hero">
+      <!-- Texto promocional da área esquerda. -->
+      <div class="copy">
+        <h1>Estudar já não tem hora<br>nem lugar!</h1>
+        <h2>O seu futuro começa agora! 🚀 🎓</h2>
+        <p>Em 2027, dê o próximo passo rumo aos seus sonhos com a <b>UnISCED</b>.</p>
+
+        <!-- Benefícios apresentados como lista sem marcador padrão. -->
+        <ul>
+          <li>📚 Estude online.</li>
+          <li>🌍 Estude onde estiver.</li>
+          <li>⏰ Estude ao seu ritmo.</li>
+        </ul>
+
+        <h3>Inscrições 2027 abertas!</h3>
+        <p>👉 Inscreva-se já: inscricoes.unisced.edu.mz</p>
+
+        <!-- Ligação externa aberta numa nova aba. -->
+        <a class="cta" href="https://inscricoes.unisced.edu.mz" target="_blank" rel="noopener noreferrer">Inscreva-se já</a>
+      </div>
+
+      <!-- Formas diagonais decorativas que separam texto e fotografia. -->
+      <div class="angle a1" aria-hidden="true"></div>
+      <div class="angle a2" aria-hidden="true"></div>
+
+      <!-- Fotografia de fundo definida no dashboard.css. -->
+      <div class="photo" aria-label="Imagem decorativa de formação académica">
+        <!-- Abre o vídeo num modal sem mudar de página. -->
+        <button id="play" class="play-button" aria-label="Reproduzir vídeo de apresentação">▶</button>
+      </div>
+
+      <!-- Arco amarelo decorativo no canto superior direito. -->
+      <span class="arc" aria-hidden="true"></span>
+    </section>
+
+    <!-- ===========================================================
+         PESQUISA DE CURSOS
+         O formulário filtra os dados locais definidos em dashboard.js.
+         =========================================================== -->
+    <section id="cursos" class="search-area">
+      <div class="search-card">
+        <h2>Pesquisar Cursos</h2>
+        <p>Use o nosso motor de busca e encontre o curso online mais adequado às suas necessidades.</p>
+
+        <!-- A submissão é tratada por JavaScript sem recarregar a página. -->
+        <form id="searchForm" role="search">
+          <label for="search" class="sr-only">Pesquisar disciplinas</label>
+          <input id="search" type="search" placeholder="Pesquisar disciplinas">
+          <button type="submit" aria-label="Pesquisar disciplinas">⌕</button>
+        </form>
+
+        <!-- Mensagem dinâmica com a quantidade de resultados. -->
+        <p id="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         LISTA DINÂMICA DE DISCIPLINAS
+         O JavaScript cria os cartões dentro da div #grid.
+         =========================================================== -->
+    <section id="disciplinas" class="courses">
+      <div class="heading">
+        <div>
+          <small>ÁREA ACADÉMICA</small>
+          <h2>Minhas disciplinas</h2>
+        </div>
+
+        <!-- Controla a ordenação alfabética ou por progresso. -->
+        <label for="sort" class="sr-only">Ordenar disciplinas</label>
+        <select id="sort">
+          <option value="nome">Ordenar por nome</option>
+          <option value="progresso">Ordenar por progresso</option>
+        </select>
+      </div>
+
+      <!-- Contentor vazio preenchido dinamicamente pelo JavaScript. -->
+      <div id="grid" class="course-grid"></div>
+    </section>
+  </main>
+
+  <!-- Rodapé com ligação de retorno à página de entrada. -->
+  <footer>
+    <p>UnISCED Sala Virtual • Protótipo académico não oficial.</p>
+    <a href="index.html">Terminar sessão demonstrativa</a>
+  </footer>
+
+  <!-- =============================================================
+       MODAL DO VÍDEO
+       Começa oculto e é controlado por dashboard.js.
+       ============================================================= -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="video-title">
+    <div class="modal-content">
+      <button id="close" class="close-modal" aria-label="Fechar vídeo">×</button>
+      <h2 id="video-title">Apresentação da Sala Virtual</h2>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/2rpV-YhYkFc"
+        title="Apresentação da Sala Virtual"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Funcionalidades de pesquisa, ordenação, menu e modal. -->
+  <script src="dashboard.js"></script>
+</body>
+</html>
